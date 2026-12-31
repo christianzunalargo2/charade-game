@@ -1,0 +1,30 @@
+Cepillarse
+Peinarse
+Bañarse
+Vestirse
+Afeitarse
+Maquillarse
+Barrer
+Trapear
+Aspirar
+Lavar platos
+Planchar
+Tender cama
+Cocinar
+Cortar cebolla
+Freír huevo
+Dormir
+Roncar
+Bostezar
+Estornudar
+Toser
+Tener hipo
+Manejar
+Caminar
+Correr
+Leer
+Escribir
+Dibujar
+Bailar
+Cantar
+Aplaudir

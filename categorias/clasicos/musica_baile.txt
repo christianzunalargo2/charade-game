@@ -1,0 +1,24 @@
+Guitarra eléctrica
+Guitarra acústica
+Piano
+Batería
+Violín
+Trompeta
+Flauta
+Saxofón
+Acordeón
+Maracas
+Tambor
+Bajo
+Salsa
+Bachata
+Merengue
+Reguetón
+Rock
+Tango
+Ballet
+Breakdance
+Cumbia
+Sanjuanito
+Pasacalle
+Capishca

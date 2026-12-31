@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="noche">#1C2742</color>
+    <color name="amarillo">#FFCB52</color>
+
+    <style name="Charadas" parent="android:Theme.Material.NoActionBar">
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowBackground">@color/noche</item>
+    </style>
+</resources>

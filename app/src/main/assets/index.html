@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=915, user-scalable=no, viewport-fit=cover">
+<title>Charadas</title>
+<style>
+  :root {
+    --noche:#1C2742; --texto:#FFF4DC; --sol:#FFCB52; --menta:#86DDB0; --coral:#FFA08F; --oscuro:#17203A;
+    --panel:rgba(255,244,220,.10); --linea:rgba(255,244,220,.30);
+    --suave:cubic-bezier(.22,1,.36,1); --resorte:cubic-bezier(.3,1.7,.45,1);
+  }
+  * { box-sizing:border-box; margin:0; -webkit-tap-highlight-color:transparent; }
+  html, body { position:fixed; inset:0; overflow:clip; }
+  html { background:var(--noche); }
+  body { color:var(--texto); font:500 20px/1.3 Roboto, system-ui, sans-serif;
+         -webkit-user-select:none; user-select:none; touch-action:pan-x pan-y; }
+  .display { font-family:"sans-serif-condensed","Roboto Condensed","Arial Narrow",sans-serif; font-weight:700; line-height:1.02; }
+
+  /* Fondo: manchas de color apagadas y difusas que se mueven muy lento */
+  .fondo { position:absolute; inset:-25%; z-index:-1; pointer-events:none;
+    background:
+      radial-gradient(closest-side, #4A3B66, transparent) 0% 0% / 65% 90% no-repeat,
+      radial-gradient(closest-side, #28596A, transparent) 100% 100% / 70% 95% no-repeat,
+      radial-gradient(closest-side, #35508A, transparent) 85% 5% / 55% 75% no-repeat,
+      var(--noche);
+    animation:deriva 36s ease-in-out infinite alternate; }
+  #juego .fondo { background:
+      radial-gradient(closest-side, #24506A, transparent) 5% 100% / 65% 90% no-repeat,
+      radial-gradient(closest-side, #46355F, transparent) 100% 0% / 65% 90% no-repeat,
+      #161F38; }
+  @keyframes deriva { from { transform:translate(-4%,-3%); } to { transform:translate(4%,3%) scale(1.08); } }
+
+  /* Botones: se hunden al tocar, vuelven con resorte y dejan una onda */
+  button { font:inherit; font-weight:700; color:inherit; border:0; border-radius:20px; background:none; cursor:pointer;
+           position:relative; overflow:hidden; transition:transform .5s var(--resorte), background-color .35s, color .35s; }
+  button:active { transform:scale(.94); transition-duration:.09s, .35s, .35s; }
+  button:focus-visible, input:focus-visible { outline:3px solid var(--texto); outline-offset:2px; }
+  @media (hover:hover) { button:hover:not(:active) { transform:translateY(-3px) scale(1.015); } }
+  .onda { position:absolute; border-radius:50%; background:currentColor; pointer-events:none; }
+  .grande { min-height:68px; font-size:28px; width:100%; }
+  .principal { background:var(--sol); color:var(--oscuro); }
+  .secundario { background:var(--panel); box-shadow:inset 0 0 0 2px var(--linea); }
+
+  /* Vistas superpuestas: una se desvanece mientras entra la otra */
+  section { position:absolute; inset:0; overflow:clip; opacity:0; visibility:hidden; pointer-events:none;
+            padding:16px max(24px, env(safe-area-inset-right)) 18px max(24px, env(safe-area-inset-left));
+            transition:opacity .4s ease, visibility 0s .4s; }
+  body[data-vista=inicio] #inicio, body[data-vista=juego] #juego, body[data-vista=fin] #fin {
+            opacity:1; visibility:visible; pointer-events:auto; transition:opacity .4s ease; }
+  .entra { opacity:0; transform:translateY(28px); transition:opacity .3s, transform .3s; }
+  body[data-vista=inicio] #inicio .entra, body[data-vista=juego] #juego .entra, body[data-vista=fin] #fin .entra {
+            opacity:1; transform:none; transition:opacity .6s var(--suave), transform .7s var(--suave); transition-delay:calc(var(--n, 0) * 80ms + 120ms); }
+
+  /* Inicio */
+  #inicio { display:grid; grid-template-columns:260px minmax(0, 1fr); gap:0 28px; }
+  .ajustes { display:flex; flex-direction:column; min-height:0; }
+  h1 { font-size:54px; }
+  h2 { font-size:21px; }
+  .ajustes h2 { margin-top:auto; }
+  .tiempo { display:flex; align-items:center; justify-content:space-between; }
+  .tiempo output { font-size:54px; font-variant-numeric:tabular-nums; color:var(--sol); }
+  .paso { width:70px; height:60px; font-size:36px; line-height:1; }
+  input[type=range] { width:100%; height:44px; margin:0 0 auto; accent-color:var(--sol); }
+  #seleccion { font-size:18px; margin-bottom:10px; }
+  .elegir { min-width:0; min-height:0; display:flex; flex-direction:column; gap:10px; }
+  /* Carpetas: pestañas que se deslizan de lado */
+  #grupos { flex:none; position:relative; display:flex; gap:8px; overflow-x:auto; scrollbar-width:none; margin-right:calc(-1 * max(24px, env(safe-area-inset-right))); padding-right:32px; }
+  .grupo { flex:none; min-height:50px; padding:0 16px; border-radius:25px; font-size:19px; z-index:1; white-space:nowrap; }
+  .grupo[aria-selected=true] { color:var(--oscuro); }
+  .grupo b { display:inline-block; min-width:24px; margin-left:8px; padding:0 6px; border-radius:12px; font-size:16px; line-height:24px; text-align:center;
+             background:var(--menta); color:var(--oscuro); }
+  .grupo b:empty { display:none; }
+  #marca { position:absolute; left:0; top:0; height:50px; border-radius:25px; background:var(--texto);
+           transition:transform .55s var(--suave), width .55s var(--suave); }
+  .fila { flex:none; display:flex; justify-content:space-between; gap:12px; }
+  .fila button { min-height:44px; padding:0 18px; font-size:17px; border-radius:22px; }
+  .fila button:disabled { opacity:.4; }
+  #categorias { flex:1; min-height:0; overflow-y:auto; display:grid; gap:10px; align-content:start; padding:4px 0 26px;
+                grid-template-columns:repeat(3, minmax(0, 1fr)); scrollbar-width:none;
+                -webkit-mask-image:linear-gradient(#000 calc(100% - 20px), transparent); mask-image:linear-gradient(#000 calc(100% - 20px), transparent); }
+  .cat { background:var(--panel); padding:11px 14px; min-height:94px; text-align:left; font-size:20px; line-height:1.15;
+         display:flex; flex-direction:column; justify-content:space-between; gap:4px; }
+  .cat small { font-weight:500; font-size:16px; display:flex; justify-content:space-between; align-items:center; min-height:24px; }
+  .cat i { width:24px; height:24px; border-radius:50%; border:2px solid var(--linea); transition:background-color .3s, border-color .3s; }
+  .cat i::after { content:''; display:block; width:6px; height:11px; margin:2px 0 0 7px; border:solid var(--sol); border-width:0 3px 3px 0;
+                  transform:rotate(45deg) scale(0); transition:transform .45s var(--resorte); }
+  .cat[aria-checked=true] { background:var(--sol); color:var(--oscuro); }
+  .cat[aria-checked=true] i { background:var(--oscuro); border-color:var(--oscuro); }
+  .cat[aria-checked=true] i::after { transform:rotate(45deg) scale(1); }
+  #empezar:disabled { background:var(--panel); color:var(--texto); font-size:21px; }
+
+  /* Juego */
+  #juego { z-index:3; display:flex; flex-direction:column; gap:10px; }
+  body[data-vista=juego] #juego { transition:opacity .1s; }
+  .barra { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; }
+  #reloj { font-size:68px; min-height:70px; color:var(--sol); font-variant-numeric:tabular-nums; transform-origin:left center; transition:color .4s; }
+  #juego.apuro #reloj { color:var(--coral); }
+  #marcador { font-size:28px; font-weight:700; }
+  #terminar { justify-self:end; padding:13px 22px; font-size:21px; }
+  #progreso { height:6px; border-radius:3px; background:var(--panel); overflow:hidden; flex:none; }
+  #progreso i { display:block; height:100%; border-radius:3px; background:var(--sol); transform-origin:left; transition:transform 1s linear, background-color .4s; }
+  #juego.apuro #progreso i { background:var(--coral); }
+  #caja { flex:1; min-height:0; position:relative; }
+  .carta { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; }
+  .palabra { max-width:100%; text-wrap:balance; }
+  .detalle { font-size:32px; font-weight:700; margin-top:6px; color:var(--sol); }
+  .detalle:empty { display:none; }
+  #juego.cuenta #progreso, #juego.cuenta #marcador { opacity:0; }
+  #marcador { transition:opacity .4s; }
+
+  /* Espera: instrucciones hasta que alguien toca la pantalla */
+  #espera { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:20px; text-align:center;
+            opacity:0; visibility:hidden; transition:opacity .3s, visibility 0s .3s; }
+  #juego.espera #espera { opacity:1; visibility:visible; transition:opacity .5s; }
+  #juego.espera #caja { visibility:hidden; }
+  #espera .display { font-size:62px; animation:respirar 2.4s ease-in-out infinite; }
+  #espera p { font-size:24px; max-width:720px; text-wrap:balance; }
+  .gestos { display:flex; gap:16px; }
+  .gestos div { padding:14px 24px; border-radius:20px; font-size:22px; line-height:1.25; }
+  .gestos strong { display:block; font-size:27px; }
+  @keyframes respirar { 50% { transform:scale(1.04); opacity:.8; } }
+
+  /* Tarjeta verde o roja que cubre toda la pantalla */
+  #aviso { position:absolute; inset:0; z-index:5; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px;
+           visibility:hidden; pointer-events:none; }
+  #aviso.bien, .gestos .bien { background:#1B7A53; }
+  #aviso.salta, .gestos .salta { background:#B4373F; }
+  #aviso .display { font-size:170px; }
+  #aviso p { font-size:30px; font-weight:700; }
+
+  /* Fin */
+  #fin { display:grid; grid-template-columns:300px minmax(0, 1fr); gap:0 28px; }
+  .total { display:flex; flex-direction:column; gap:12px; min-height:0; }
+  #puntos { font-size:120px; line-height:.9; color:var(--sol); margin-top:auto; }
+  #puntos small { font-size:40px; color:var(--texto); margin-left:10px; }
+  #resumen { margin-bottom:auto; font-size:22px; }
+  #lista { min-height:0; overflow-y:auto; list-style:none; padding:0; scrollbar-width:none; }
+  #lista li { display:flex; justify-content:space-between; gap:20px; padding:13px 4px; font-size:23px; border-bottom:1px solid var(--linea); }
+  #lista span:last-child { flex:none; font-weight:700; }
+  #lista .si span:last-child { color:var(--menta); }
+
+  @media (prefers-reduced-motion:reduce) {
+    *, .fondo { animation:none !important; transition-duration:.01ms !important; transition-delay:0s !important; }
+  }
+</style>
+</head>
+<body data-vista="inicio">
+
+<div class="fondo"></div>
+
+<section id="inicio">
+  <div class="ajustes entra">
+    <h1 class="display">Charadas</h1>
+    <h2>Tiempo por turno</h2>
+    <div class="tiempo">
+      <button class="paso secundario" id="menos" aria-label="Menos tiempo">−</button>
+      <output class="display" id="tiempoTexto"></output>
+      <button class="paso secundario" id="mas" aria-label="Más tiempo">+</button>
+    </div>
+    <input type="range" id="tiempo" min="15" max="300" step="15" aria-label="Tiempo por turno">
+    <p id="seleccion" aria-live="polite"></p>
+    <button class="grande principal" id="empezar">Empezar</button>
+  </div>
+  <div class="elegir entra" style="--n:1">
+    <div id="grupos" role="tablist" aria-label="Grupos de categorías"></div>
+    <div class="fila">
+      <button class="secundario" id="todas"></button>
+      <button class="secundario" id="ninguna">Quitar toda la selección</button>
+    </div>
+    <div id="categorias" role="group" aria-label="Categorías"></div>
+  </div>
+</section>
+
+<section id="juego">
+  <div class="fondo"></div>
+  <div class="barra entra">
+    <div class="display" id="reloj"></div>
+    <div id="marcador"></div>
+    <button class="secundario" id="terminar">Terminar</button>
+  </div>
+  <div id="progreso"><i></i></div>
+  <div id="caja">
+    <div class="carta" id="carta">
+      <div class="display palabra" id="palabra"></div>
+      <div class="detalle" id="detalle"></div>
+    </div>
+  </div>
+  <div id="espera">
+    <div class="display">Toca la pantalla para empezar</div>
+    <p>Tendrás 5 segundos para ponerte el teléfono en la frente, con la pantalla hacia los demás.</p>
+    <div class="gestos">
+      <div class="bien"><strong>Inclina hacia adelante</strong>¡Adivinaste!</div>
+      <div class="salta"><strong>Inclina hacia atrás</strong>¡Paso!</div>
+    </div>
+  </div>
+  <div id="aviso" role="status">
+    <div class="display" id="avisoTexto"></div>
+    <p>Levanta el teléfono para seguir</p>
+  </div>
+</section>
+
+<section id="fin">
+  <div class="total entra">
+    <h1 class="display" id="puntos"></h1>
+    <p id="resumen"></p>
+    <button class="grande principal" id="otra">Otro turno</button>
+    <button class="grande secundario" id="cambiar">Cambiar</button>
+  </div>
+  <ul id="lista" class="entra" style="--n:1"></ul>
+</section>
+
+<script>
+const $ = id => document.getElementById(id);
+
+// ---------- Animación ----------
+const quieto = matchMedia('(prefers-reduced-motion: reduce)');
+const SUAVE = 'cubic-bezier(.22,1,.36,1)';
+const animar = (el, cuadros, duration, easing = SUAVE) =>
+  quieto.matches ? null : el.animate(cuadros, { duration, easing, fill: 'backwards' });
+const latir = (el, escala = 1.18) =>
+  animar(el, [{ transform: 'scale(1)' }, { transform: `scale(${escala})`, offset: .3 }, { transform: 'scale(1)' }], 420);
+
+// Onda que nace donde toca el dedo
+document.addEventListener('pointerdown', e => {
+  const b = e.target.closest('button');
+  if (!b || b.disabled || quieto.matches) return;
+  const r = b.getBoundingClientRect(), radio = Math.hypot(r.width, r.height);
+  const onda = document.createElement('span');
+  onda.className = 'onda';
+  onda.style.cssText = `width:${radio * 2}px;height:${radio * 2}px;left:${e.clientX - r.left - radio}px;top:${e.clientY - r.top - radio}px`;
+  b.append(onda);
+  onda.animate([{ transform: 'scale(0)', opacity: .28 }, { transform: 'scale(1)', opacity: 0 }],
+    { duration: 700, easing: SUAVE }).onfinish = () => onda.remove();
+});
+
+// ---------- Categorías: cada carpeta es un grupo y cada .txt una categoría ----------
+const lineasDe = texto => texto.replace(/^\uFEFF/, '').split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+const bonito = t => { t = t.replace(/[_-]+/g, ' ').trim(); return t[0].toUpperCase() + t.slice(1); };
+const archivos = JSON.parse(Android.categorias());
+
+// _nombres.txt (opcional): "ruta = Nombre que se ve"
+const nombres = new Map(archivos.filter(a => a.archivo === '_nombres.txt')
+  .flatMap(a => lineasDe(a.texto)).filter(l => !l.startsWith('#') && l.includes('='))
+  .map(l => [l.slice(0, l.indexOf('=')).trim(), l.slice(l.indexOf('=') + 1).trim()]));
+
+function leerCategoria({ archivo, texto }) {
+  const lineas = lineasDe(texto), ruta = archivo.replace(/\.txt$/, ''), corte = ruta.lastIndexOf('/');
+  const titulo = lineas.find(l => l.startsWith('#'));
+  return {
+    archivo,
+    grupo: corte < 0 ? '.' : ruta.slice(0, corte),
+    nombre: nombres.get(ruta) || (titulo && titulo.replace(/^#+/, '').trim()) || bonito(ruta.slice(corte + 1)),
+    palabras: [...new Set(lineas.filter(l => !l.startsWith('#')))]
+  };
+}
+const sinEmoji = t => t.replace(/^[^\p{L}\p{N}]+/u, '');
+const categorias = archivos.filter(a => a.archivo !== '_nombres.txt').map(leerCategoria)
+  .filter(c => c.palabras.length)
+  .sort((a, b) => sinEmoji(a.nombre).localeCompare(sinEmoji(b.nombre), 'es'));
+
+const orden = [...nombres.keys()];
+const puesto = g => orden.includes(g) ? orden.indexOf(g) : Infinity;
+const grupos = [...new Set(categorias.map(c => c.grupo))]
+  .map(id => ({ id, nombre: nombres.get(id) || (id === '.' ? 'Generales' : bonito(id.replace(/\//g, ' '))) }))
+  .sort((a, b) => (puesto(a.id) - puesto(b.id)) || a.nombre.localeCompare(b.nombre, 'es'));
+const delGrupo = id => categorias.filter(c => c.grupo === id);
+
+// ---------- Ajustes ----------
+let segundos = Number(localStorage.tiempo) || 60;
+const guardadas = JSON.parse(localStorage.elegidas || '[]');
+const elegidas = new Set(categorias.filter(c => guardadas.includes(c.archivo)));
+let grupo = grupos.some(g => g.id === localStorage.grupo) ? localStorage.grupo : grupos[0] && grupos[0].id;
+const formato = s => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+
+function ponerTiempo(s) {
+  segundos = Math.min(300, Math.max(15, s));
+  localStorage.tiempo = segundos;
+  $('tiempo').value = segundos;
+  const texto = formato(segundos);
+  if ($('tiempoTexto').textContent && $('tiempoTexto').textContent !== texto) latir($('tiempoTexto'), 1.1);
+  $('tiempoTexto').textContent = texto;
+}
+function moverMarca() {     // el resaltado se desliza hasta la pestaña abierta
+  const b = document.querySelector('.grupo[aria-selected=true]'), m = $('marca');
+  if (!b) return;
+  m.style.width = b.offsetWidth + 'px';
+  m.style.transform = `translateX(${b.offsetLeft}px)`;
+}
+function crear(etiqueta, clase, texto = '') {
+  const e = document.createElement(etiqueta);
+  e.className = clase;
+  e.textContent = texto;
+  return e;
+}
+function pintarGrupos() {
+  const marca = crear('div', '');
+  marca.id = 'marca';
+  $('grupos').replaceChildren(marca, ...grupos.map(g => {
+    const b = crear('button', 'grupo secundario', g.nombre);
+    b.dataset.id = g.id;
+    b.setAttribute('role', 'tab');
+    b.append(document.createElement('b'));
+    b.onclick = () => abrirGrupo(g.id);
+    return b;
+  }));
+}
+function abrirGrupo(id) {
+  const lado = grupos.findIndex(g => g.id === id) >= grupos.findIndex(g => g.id === grupo) ? 1 : -1;
+  const cambia = id !== grupo;
+  grupo = localStorage.grupo = id;
+  $('categorias').replaceChildren(...delGrupo(id).map((c, i) => {
+    const b = crear('button', 'cat'), pie = crear('small', '');
+    b.dataset.archivo = c.archivo;
+    b.setAttribute('role', 'checkbox');
+    pie.append(c.palabras.length + (c.palabras.length === 1 ? ' palabra' : ' palabras'), document.createElement('i'));
+    b.append(crear('span', '', c.nombre), pie);
+    b.onclick = () => { elegidas.has(c) ? elegidas.delete(c) : elegidas.add(c); pintarSeleccion(); };
+    if (cambia && !quieto.matches) b.animate([{ opacity: 0, transform: `translateX(${lado * 50}px)` }, { opacity: 1, transform: 'none' }],
+      { duration: 500, delay: i * 35, easing: SUAVE, fill: 'backwards' });
+    return b;
+  }));
+  $('categorias').scrollTop = 0;
+  pintarSeleccion();
+  const b = document.querySelector('.grupo[aria-selected=true]');
+  $('grupos').scrollTo({ left: b.offsetLeft - ($('grupos').clientWidth - b.offsetWidth) / 2, behavior: cambia ? 'smooth' : 'auto' });
+}
+const palabrasElegidas = () => [...new Set([...elegidas].flatMap(c => c.palabras))];
+function pintarSeleccion() {
+  localStorage.elegidas = JSON.stringify([...elegidas].map(c => c.archivo));
+  for (const b of document.querySelectorAll('.cat'))
+    b.setAttribute('aria-checked', [...elegidas].some(c => c.archivo === b.dataset.archivo));
+  for (const b of document.querySelectorAll('.grupo')) {
+    b.setAttribute('aria-selected', b.dataset.id === grupo);
+    b.querySelector('b').textContent = delGrupo(b.dataset.id).filter(c => elegidas.has(c)).length || '';
+  }
+  const n = elegidas.size, total = palabrasElegidas().length, completo = delGrupo(grupo).every(c => elegidas.has(c));
+  $('todas').textContent = (completo ? 'Quitar' : 'Elegir') + ' todo este grupo';
+  $('ninguna').disabled = !n;
+  $('seleccion').textContent = n ? `${n} ${n === 1 ? 'categoría' : 'categorías'}, ${total} palabras` : '';
+  $('empezar').disabled = !n;
+  $('empezar').textContent = n ? 'Empezar' : 'Elige una categoría';
+  moverMarca();
+}
+
+// ---------- Sonido y vibración ----------
+let audio;
+function pito(frecuencia, duracion) {
+  audio = audio || new AudioContext();
+  const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime;
+  o.type = 'triangle';
+  o.frequency.value = frecuencia;
+  g.gain.setValueAtTime(.35, t);
+  g.gain.exponentialRampToValueAtTime(.001, t + duracion);
+  o.connect(g).connect(audio.destination);
+  o.start(t);
+  o.stop(t + duracion);
+}
+const vibrar = p => navigator.vibrate && navigator.vibrate(p);
+
+// ---------- Turno ----------
+const vistas = new Set();   // no se repiten palabras hasta agotar las categorías elegidas
+let actual, jugadas, restante, fase = null, reloj, cambioEn = 0;
+let aviso = false, listo = false;   // tarjeta en pantalla / teléfono vertical desde el último gesto
+
+const ver = v => { document.body.dataset.vista = v; };
+
+function sacarPalabra() {
+  const todas = palabrasElegidas();
+  let quedan = todas.filter(p => !vistas.has(p));
+  if (!quedan.length) {
+    todas.forEach(p => vistas.delete(p));
+    quedan = todas.length > 1 ? todas.filter(p => p !== actual) : todas;
+  }
+  const palabra = quedan[Math.floor(Math.random() * quedan.length)];
+  vistas.add(palabra);
+  return palabra;
+}
+function mostrar(texto) {
+  const partes = texto.match(/^(.+?)\s*\((.+)\)$/);   // "Canción (Artista)"
+  $('palabra').textContent = partes ? partes[1] : texto;
+  $('detalle').textContent = partes ? partes[2] : '';
+  ajustar();
+  animar($('carta'), [{ opacity: 0, transform: 'scale(1.25)' }, { opacity: 1, transform: 'none' }], 500);
+}
+function ajustar() {        // el tamaño más grande que cabe sin cortar palabras
+  const p = $('palabra'), caja = $('caja');
+  const cabe = t => {
+    p.style.fontSize = t + 'px';
+    return p.scrollWidth <= caja.clientWidth && p.offsetHeight + $('detalle').offsetHeight + 6 <= caja.clientHeight;
+  };
+  let bajo = 20, alto = 260;
+  while (alto - bajo > 2) { const m = (bajo + alto) >> 1; cabe(m) ? bajo = m : alto = m; }
+  cabe(bajo);
+}
+function pintarReloj() {
+  $('reloj').textContent = fase === 'juego' ? formato(restante) : '';
+  const apuro = fase === 'juego' && restante <= 10;
+  $('juego').classList.toggle('apuro', apuro);
+  if (apuro) latir($('reloj'), 1.12);
+  $('progreso').firstChild.style.transform = `scaleX(${fase === 'juego' ? Math.max(0, restante - 1) / segundos : 1})`;
+}
+const aciertos = () => jugadas.filter(j => j.bien).length;
+const pintarMarcador = () => { $('marcador').textContent = 'Aciertos: ' + aciertos(); };
+
+function empezar(e) {
+  jugadas = [];
+  fase = 'espera';
+  actual = null;
+  quitarAviso();
+  $('juego').classList.add('cuenta', 'espera');
+  // El juego se abre en círculo desde el botón tocado
+  const b = e.currentTarget.getBoundingClientRect(), centro = `${b.left + b.width / 2}px ${b.top + b.height / 2}px`;
+  ver('juego');
+  animar($('juego'), [{ clipPath: `circle(0px at ${centro})` },
+    { clipPath: `circle(${Math.hypot(innerWidth, innerHeight)}px at ${centro})` }], 850, 'cubic-bezier(.65,0,.35,1)');
+  pintarMarcador();
+  pintarReloj();
+}
+function contar() {         // el toque en la pantalla arranca los 5 segundos
+  fase = 'cuenta';
+  restante = 5;
+  listo = false;
+  $('juego').classList.remove('espera');
+  mostrar('5');
+  Android.escucharInclinacion(true);
+  pito(440, .15);
+  reanudar();
+}
+function tic() {
+  restante--;
+  if (fase === 'cuenta') {
+    if (restante > 0) { mostrar(String(restante)); pito(440, .15); return; }
+    fase = 'juego';
+    restante = segundos;
+    $('juego').classList.remove('cuenta');
+    actual = sacarPalabra();
+    mostrar(actual);
+    pito(880, .3);
+  } else if (restante <= 0) {
+    pito(180, 1);
+    vibrar([300, 100, 300]);
+    terminar();
+    return;
+  } else if (restante <= 5) pito(660, .1);
+  pintarReloj();
+}
+// La llama MainActivity unas 16 veces por segundo. z: gravedad que sale de la pantalla,
+// 0 con el teléfono vertical, -9.8 mirando al piso y +9.8 mirando al techo.
+function inclinar(z) {
+  if (fase !== 'juego' || !reloj) return;
+  const grados = Math.asin(Math.max(-1, Math.min(1, z / 9.81))) * 180 / Math.PI;
+  if (Math.abs(grados) < 25) {
+    listo = true;
+    if (aviso && Date.now() - cambioEn > 900) siguiente();
+  } else if (listo && !aviso && Math.abs(grados) > 45) responder(grados < 0);
+}
+function responder(bien) {
+  listo = false;
+  aviso = true;
+  cambioEn = Date.now();
+  jugadas.push({ palabra: actual, bien });
+  actual = null;
+  pito(bien ? 990 : 300, .25);
+  vibrar(bien ? 80 : [50, 60, 50]);
+  pintarMarcador();
+  const a = $('aviso');
+  a.className = bien ? 'bien' : 'salta';
+  $('avisoTexto').textContent = bien ? '¡Adivinaste!' : '¡Paso!';
+  a.style.visibility = 'visible';
+  // La tarjeta entra desde el lado hacia el que se inclinó el teléfono
+  animar(a, [{ transform: `translateY(${bien ? 100 : -100}%)` }, { transform: 'none' }], 420);
+  animar($('avisoTexto'), [{ transform: 'scale(.7)', opacity: 0 }, { transform: 'scale(1)', opacity: 1 }], 600, 'cubic-bezier(.3,1.5,.5,1)');
+}
+function quitarAviso() {
+  aviso = false;
+  $('aviso').style.visibility = 'hidden';
+}
+function siguiente() {
+  const salida = $('aviso').cloneNode(true);
+  quitarAviso();
+  if (!quieto.matches) {
+    $('juego').append(salida);
+    salida.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 350, easing: 'ease-out', fill: 'forwards' }).onfinish = () => salida.remove();
+  }
+  latir($('marcador'));
+  actual = sacarPalabra();
+  mostrar(actual);
+}
+function terminar() {
+  const jugando = fase === 'juego';
+  pausar();
+  fase = null;
+  Android.escucharInclinacion(false);
+  if (!jugando) return ver('inicio');
+  const n = aciertos();
+  const unidad = document.createElement('small');
+  unidad.textContent = n === 1 ? 'acierto' : 'aciertos';
+  $('puntos').replaceChildren(String(n), unidad);
+  $('resumen').textContent = (elegidas.size === 1 ? sinEmoji([...elegidas][0].nombre) : elegidas.size + ' categorías') + ' en ' + formato(segundos);
+  $('lista').replaceChildren(...[...jugadas, ...(actual ? [{ palabra: actual }] : [])].map(j => {
+    const li = document.createElement('li'), a = document.createElement('span'), b = document.createElement('span');
+    a.textContent = j.palabra;
+    b.textContent = j.bien ? 'Adivinada' : j.bien === false ? 'Pasada' : 'Sin adivinar';
+    if (j.bien) li.className = 'si';
+    li.append(a, b);
+    return li;
+  }));
+  $('lista').scrollTop = 0;
+  ver('fin');
+  if (!quieto.matches) [...$('lista').children].slice(0, 10).forEach((li, i) =>
+    li.animate([{ opacity: 0, transform: 'translateX(40px)' }, { opacity: 1, transform: 'none' }],
+      { duration: 600, delay: 250 + i * 60, easing: SUAVE, fill: 'backwards' }));
+}
+
+// Las llama también MainActivity (salir/volver a la app y botón Atrás)
+function pausar() { clearInterval(reloj); reloj = null; }
+function reanudar() { if ((fase === 'cuenta' || fase === 'juego') && !reloj) reloj = setInterval(tic, 1000); }
+function atras() {
+  if (document.body.dataset.vista === 'inicio') return false;
+  if (fase) terminar(); else ver('inicio');
+  return true;
+}
+
+$('menos').onclick = () => ponerTiempo(segundos - 15);
+$('mas').onclick = () => ponerTiempo(segundos + 15);
+$('tiempo').oninput = e => ponerTiempo(Number(e.target.value));
+$('empezar').onclick = $('otra').onclick = empezar;
+$('juego').onclick = e => { if (fase === 'espera' && !e.target.closest('button')) contar(); };
+$('todas').onclick = () => {
+  const lista = delGrupo(grupo), completo = lista.every(c => elegidas.has(c));
+  lista.forEach(c => completo ? elegidas.delete(c) : elegidas.add(c));
+  pintarSeleccion();
+};
+$('ninguna').onclick = () => { elegidas.clear(); pintarSeleccion(); };
+$('terminar').onclick = terminar;
+$('cambiar').onclick = () => ver('inicio');
+window.onresize = () => { if (fase) ajustar(); };
+new ResizeObserver(moverMarca).observe($('grupos'));
+
+ponerTiempo(segundos);
+pintarGrupos();
+if (grupo) abrirGrupo(grupo);
+</script>
+</body>
+</html>

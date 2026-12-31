@@ -1,0 +1,55 @@
+# 🐶 Animales
+Perro
+Gato
+Elefante
+Jirafa
+León
+Tigre
+Mono
+Gorila
+Canguro
+Pingüino
+Cocodrilo
+Serpiente
+Tortuga
+Conejo
+Caballo
+Vaca
+Cerdo
+Gallina
+Pato
+Pavo real
+Águila
+Búho
+Loro
+Colibrí
+Cóndor
+Murciélago
+Delfín
+Ballena
+Tiburón
+Pulpo
+Cangrejo
+Medusa
+Caballito de mar
+Rana
+Camaleón
+Araña
+Mariposa
+Abeja
+Mosquito
+Hormiga
+Caracol
+Oso perezoso
+Oso panda
+Llama
+Camello
+Rinoceronte
+Hipopótamo
+Cebra
+Lobo
+Zorro
+Ardilla
+Ratón
+Avestruz
+Flamenco

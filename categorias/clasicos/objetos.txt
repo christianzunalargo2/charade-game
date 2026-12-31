@@ -1,0 +1,27 @@
+Refrigeradora
+Microondas
+Licuadora
+Lavadora
+Secadora
+Plancha
+Escoba
+Trapeador
+Aspiradora
+Televisor
+Control remoto
+Ventilador
+Cuchara
+Tenedor
+Cuchillo
+Cojín
+Cobija
+Colchón
+Espejo
+Cepillo de dientes
+Toalla
+Paraguas
+Reloj
+Linterna
+Tijeras
+Martillo
+Destornillador

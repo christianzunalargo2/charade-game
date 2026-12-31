@@ -1,0 +1,21 @@
+Carro
+Moto
+Bicicleta
+Bus
+Tranvía
+Taxi
+Avión
+Helicóptero
+Cohete
+Barco
+Submarino
+Canoa
+Tren
+Metro
+Teleférico
+Ambulancia
+Camión de bomberos
+Tractor
+Patineta
+Patines
+Globo aerostático

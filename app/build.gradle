@@ -1,0 +1,36 @@
+plugins {
+    id "com.android.application"
+}
+
+android {
+    namespace "com.charadas.app"
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.charadas.app"
+        minSdk 26
+        targetSdk 34
+        versionCode 4
+        versionName "1.3"
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    // Los .txt de /categorias se empaquetan dentro del APK.
+    sourceSets.main.assets.srcDirs += "$rootDir/categorias"
+}
+
+// ./gradlew apk  ->  deja charadas.apk en la raíz del proyecto
+tasks.register("apk") {
+    dependsOn "assembleDebug"
+    doLast {
+        copy {
+            from layout.buildDirectory.file("outputs/apk/debug/app-debug.apk")
+            into rootDir
+            rename { "charadas.apk" }
+        }
+    }
+}

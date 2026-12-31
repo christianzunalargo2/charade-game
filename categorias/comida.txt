@@ -1,0 +1,43 @@
+# 🍔 Comida
+Pizza
+Hamburguesa
+Tacos
+Sushi
+Espagueti
+Lasaña
+Papas fritas
+Hot dog
+Pollo frito
+Huevo frito
+Sopa de fideos
+Ensalada
+Arroz con leche
+Helado
+Pastel de chocolate
+Dona
+Galletas
+Pan
+Queso
+Sandía
+Banano
+Piña
+Mango
+Aguacate
+Uvas
+Limón
+Coco
+Cebolla
+Zanahoria
+Palomitas de maíz
+Panqueques
+Waffles
+Sánduche
+Paella
+Burrito
+Nachos
+Camarones
+Langosta
+Chocolate caliente
+Algodón de azúcar
+Chicle
+Gelatina

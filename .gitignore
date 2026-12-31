@@ -1,0 +1,14 @@
+# Gradle / Android
+.gradle/
+build/
+local.properties
+*.apk
+
+# macOS
+.DS_Store
+
+# Copia local de respaldo
+respaldo_categorias/
+
+# Categorías personales (solo en este computador)
+categorias/familia/

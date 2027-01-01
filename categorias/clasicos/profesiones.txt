@@ -1,3 +1,4 @@
+# 👩‍🚒 Profesiones
 Médico
 Enfermero
 Dentista
@@ -28,3 +29,110 @@ Pescador
 Programador
 Fotógrafo
 Científico
+Cirujano
+Pediatra
+Oculista
+Farmacéutico
+Paramédico
+Psicólogo
+Fisioterapeuta
+Nutricionista
+Partera
+Electricista
+Plomero
+Cerrajero
+Pintor de casas
+Jardinero
+Zapatero
+Herrero
+Soldador
+Vidriero
+Tapicero
+Barbero
+Manicurista
+Carnicero
+Pastelero
+Mesero
+Barista
+Cajero
+Vendedor
+Heladero
+Lustrabotas
+Canillita
+Bartender
+Taxista
+Chofer de bus
+Camionero
+Repartidor
+Cartero
+Conductor de tren
+Capitán de barco
+Azafata
+Controlador aéreo
+Mensajero en moto
+Guardia de tránsito
+Guardia de seguridad
+Salvavidas
+Detective
+Espía
+Arquitecto
+Ingeniero
+Contador
+Secretaria
+Recepcionista
+Bibliotecario
+Traductor
+Periodista
+Reportero del clima
+Presentador de TV
+Locutor de radio
+Camarógrafo
+Director de cine
+Actor
+Payaso
+Mago
+Malabarista
+Domador de leones
+Acróbata
+Mimo
+Músico
+Pianista
+Baterista
+Guitarrista
+DJ
+Director de orquesta
+Pintor
+Escultor
+Escritor
+Diseñador de modas
+Modelo
+Youtuber
+Streamer
+Tiktoker
+Gamer profesional
+Arqueólogo
+Astrónomo
+Biólogo marino
+Químico
+Inventor
+Meteorólogo
+Cura
+Monja
+Árbitro
+Entrenador
+Boxeador
+Tenista
+Nadador
+Ciclista
+Jinete
+Torero
+Leñador
+Minero
+Apicultor
+Cuidador del zoológico
+Niñera
+Ama de casa
+Conserje
+Recolector de basura
+Deshollinador
+Limpiador de ventanas

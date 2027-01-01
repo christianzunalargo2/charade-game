@@ -1,3 +1,4 @@
+# ⚽ Fútbol
 Gol
 Penal fallado
 Atajar penal
@@ -22,3 +23,70 @@ Pupos
 Barrida
 Final perdida
 Mundial
+Saque de arco
+La Tri
+Jueguitos
+Autogol
+Fuera de lugar
+Hat-trick
+Gol olímpico
+Balón al palo
+Sombrerito
+Bicicleta
+Rabona
+Taquito
+Pared
+Centro
+Volea
+Chanfle
+Palomita
+Arquero
+Defensa
+Delantero
+Capitán
+Director técnico
+Juez de línea
+Hinchas
+Barra brava
+Estadio
+Cancha
+Arco
+Balón
+Guantes de arquero
+Canilleras
+Camiseta
+Silbato
+Banderín de córner
+Marcador
+Tabla de posiciones
+Tanda de penales
+Tiempos extras
+Medio tiempo
+Pitazo final
+Camilla
+Mano en el área
+Hacer la ola
+Cantar el himno
+Clásico del Astillero
+Copa Libertadores
+Copa América
+Eliminatorias
+Balón de Oro
+Álbum del Mundial
+Hacer la barrera
+Contraataque
+Despeje
+Camerino
+Mascota del equipo
+Intercambiar camisetas
+Sorteo de la moneda
+Control de pecho
+Elástica
+Ruleta
+Empate
+Goleada
+Descenso
+Fichaje
+Narrador
+Recogebolas
+Vuvuzela

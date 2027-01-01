@@ -359,7 +359,7 @@ function pito(frecuencia, duracion) {
 const vibrar = p => navigator.vibrate && navigator.vibrate(p);
 
 // ---------- Turno ----------
-const vistas = new Set();   // no se repiten palabras hasta agotar las categorías elegidas
+const vistas = new Set(JSON.parse(localStorage.vistas || '[]'));   // no se repiten palabras hasta agotar las categorías elegidas, aunque se cierre la app
 let actual, jugadas, restante, fase = null, reloj, cambioEn = 0;
 let aviso = false, listo = false;   // tarjeta en pantalla / teléfono vertical desde el último gesto
 
@@ -374,6 +374,7 @@ function sacarPalabra() {
   }
   const palabra = quedan[Math.floor(Math.random() * quedan.length)];
   vistas.add(palabra);
+  localStorage.vistas = JSON.stringify([...vistas]);
   return palabra;
 }
 function mostrar(texto) {

@@ -1,3 +1,4 @@
+# 🚗 Transporte
 Carro
 Moto
 Bicicleta
@@ -19,3 +20,58 @@ Tractor
 Patineta
 Patines
 Globo aerostático
+Camión
+Camioneta
+Furgoneta
+Limusina
+Jeep
+Cuadrón
+Carro de carreras
+Carro de policía
+Bus escolar
+Chiva
+Tuk-tuk
+Triciclo
+Monopatín
+Carreta
+Carruaje
+Carrito de supermercado
+Coche de bebé
+Silla de ruedas
+Grúa
+Volqueta
+Excavadora
+Aplanadora
+Montacargas
+Camión de basura
+Camión de helados
+Tanque de guerra
+Casa rodante
+Lancha
+Velero
+Yate
+Kayak
+Balsa
+Bote de remos
+Crucero
+Ferry
+Moto acuática
+Barco pirata
+Tabla de surf
+Avioneta
+Avión de papel
+Parapente
+Paracaídas
+Ala delta
+Dirigible
+Dron
+Nave espacial
+OVNI
+Alfombra mágica
+Escoba de bruja
+Trineo
+Moto de nieve
+Carrito chocón
+Ascensor
+Escalera eléctrica
+Montaña rusa

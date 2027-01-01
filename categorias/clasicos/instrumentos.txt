@@ -39,3 +39,28 @@ Sintetizador
 Bombo
 Mandolina
 Oboe
+Pingullo
+Bandolín
+Requinto
+Bocina (andina)
+Cununo
+Guasá
+Palo de lluvia
+Viola
+Corno francés
+Fagot
+Flautín
+Flauta dulce
+Teclado
+Timbales
+Vibráfono
+Campanas
+Cencerro
+Sitar
+Didgeridoo
+Bandoneón
+Cuatro venezolano
+Melódica
+Gong
+Djembé
+Ocarina

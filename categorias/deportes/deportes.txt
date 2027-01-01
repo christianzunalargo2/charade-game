@@ -1,3 +1,4 @@
+# 🏅 Deportes
 Taekwondo
 Karate
 Boxeo
@@ -22,3 +23,87 @@ Yoga
 Escalar
 Lanzar disco
 Jugar ping-pong
+Fútbol
+Índor
+Pelota nacional
+Puenting
+Parapente
+Burpees
+Plancha
+Balonmano
+Rugby
+Fútbol americano
+Golf
+Hockey sobre hielo
+Hockey sobre césped
+Polo
+Esgrima
+Judo
+Lucha libre
+Sumo
+Kickboxing
+Artes marciales mixtas
+Tiro con arco
+Tiro al blanco
+Salto largo
+Salto alto
+Salto con garrocha
+Lanzamiento de jabalina
+Lanzamiento de bala
+Lanzamiento de martillo
+Carrera de relevos
+Maratón
+Carrera de obstáculos
+Marcha atlética
+Remo
+Kayak
+Rafting
+Buceo
+Clavados
+Waterpolo
+Natación sincronizada
+Vela
+Windsurf
+Kitesurf
+Esquí acuático
+Snowboard
+Patineta
+BMX
+Motocross
+Fórmula 1
+Kartismo
+Equitación
+Rodeo
+Paracaidismo
+Andinismo
+Senderismo
+Pesca
+Bádminton
+Squash
+Pádel
+Bolos
+Billar
+Ajedrez
+Dardos
+Críquet
+Triatlón
+Crossfit
+Zumba
+Bailoterapia
+Pilates
+Spinning
+Trotar
+Trampolín
+Ula ula
+Hacer barras
+Estiramientos
+Saltos de tijera
+Zancadas
+Carrera de ensacados
+Palo encebado
+Jalar la cuerda
+Canopy
+Frisbee
+Parkour
+Fisicoculturismo
+Pulseada

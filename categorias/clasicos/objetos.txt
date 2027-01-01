@@ -1,3 +1,4 @@
+# 🧸 Objetos
 Refrigeradora
 Microondas
 Licuadora
@@ -25,3 +26,194 @@ Linterna
 Tijeras
 Martillo
 Destornillador
+Cocina
+Olla
+Sartén
+Olla de presión
+Tostadora
+Cafetera
+Batidora
+Rallador
+Colador
+Cucharón
+Espátula
+Abrelatas
+Sacacorchos
+Tabla de picar
+Plato
+Vaso
+Taza
+Jarra
+Tetera
+Termo
+Servilleta
+Mantel
+Salero
+Palillos de dientes
+Tupperware
+Balanza
+Delantal
+Lavavajillas
+Esponja
+Basurero
+Funda
+Recogedor
+Balde
+Tendedero
+Pinza de ropa
+Gancho de ropa
+Cama
+Almohada
+Sábana
+Sofá
+Silla
+Mesa
+Escritorio
+Lámpara
+Foco
+Cortina
+Alfombra
+Velador
+Armario
+Cajón
+Repisa
+Florero
+Cuadro
+Despertador
+Ventana
+Puerta
+Llave
+Candado
+Timbre
+Escalera
+Maceta
+Regadera
+Manguera
+Cepillo de pelo
+Peinilla
+Secador de pelo
+Plancha de pelo
+Pasta dental
+Hilo dental
+Jabón
+Champú
+Ducha
+Tina
+Inodoro
+Papel higiénico
+Lavabo
+Máquina de afeitar
+Cortaúñas
+Perfume
+Desodorante
+Crema
+Maquillaje
+Lápiz labial
+Esmalte de uñas
+Curita
+Termómetro
+Cuaderno
+Esfero
+Lápiz
+Borrador
+Sacapuntas
+Regla
+Mochila
+Cartuchera
+Calculadora
+Goma
+Marcador
+Crayones
+Pizarra
+Tiza
+Grapadora
+Clip
+Cinta adhesiva
+Compás
+Globo terráqueo
+Diccionario
+Libro
+Taladro
+Serrucho
+Alicate
+Llave inglesa
+Clavo
+Tornillo
+Cinta métrica
+Brocha
+Pala
+Carretilla
+Hacha
+Celular
+Computadora
+Laptop
+Tablet
+Audífonos
+Cargador
+Parlante
+Cámara de fotos
+Teclado
+Mouse
+Impresora
+Consola de videojuegos
+Radio
+Pilas
+Extensión
+Gafas
+Gorra
+Sombrero
+Bufanda
+Guantes
+Cinturón
+Corbata
+Billetera
+Cartera
+Anillo
+Collar
+Aretes
+Pulsera
+Mascarilla
+Pelota
+Muñeca
+Peluche
+Trompo
+Yoyo
+Cometa
+Rompecabezas
+Carrito de juguete
+Patineta
+Patines
+Bicicleta
+Resbaladera
+Columpio
+Cuerda para saltar
+Canicas
+Dados
+Naipes
+Legos
+Biberón
+Chupón
+Pañal
+Coche de bebé
+Cuna
+Sonajero
+Babero
+Globo
+Piñata
+Gorro de fiesta
+Serpentina
+Confeti
+Regalo
+Pastel
+Pito de fiesta
+Silbato
+Bolsa de dormir
+Carpa
+Maleta
+Brújula
+Lupa
+Binoculares
+Imán
+Fósforos
+Encendedor
+Vela

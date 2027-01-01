@@ -14,14 +14,13 @@ grupo (una pestaña en la pantalla de inicio) y cada archivo una categoría. Una
 un grupo nuevo. Los archivos sueltos aparecen en "Generales".
 
 El nombre sale del archivo: `deportes/juegos_de_mesa.txt` se ve como "Juegos de mesa". Para
-ponerle tildes, emoji u otro nombre, agrega una línea en `categorias/_nombres.txt`:
+ponerle tildes, emoji u otro nombre, escribe un título en la primera línea del archivo:
 
 ```
-deportes/futbol = Fútbol
+# ⚽ Fútbol
 ```
 
-El orden de las carpetas en ese archivo es el orden de las pestañas. Para quitar una categoría,
-borra su archivo.
+Para quitar una categoría, borra su archivo.
 
 ## Cómo se juega
 
@@ -38,4 +37,7 @@ Después de cualquier cambio:
 ```
 
 Crea `charadas.apk` en esta carpeta. Instálalo encima del anterior.
+
+También puedes descargar el APK más reciente desde
+[Releases](https://github.com/christianzunalargo2/charade-game/releases/latest).
 Requiere JDK 17 y el SDK de Android (plataforma 34).

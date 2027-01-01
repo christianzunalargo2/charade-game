@@ -1,0 +1,241 @@
+# 🎬 Personajes de películas
+Harry Potter
+Hermione Granger
+Voldemort
+Darth Vader
+Yoda
+Chewbacca
+Indiana Jones
+Jack Sparrow
+Forrest Gump
+Rocky Balboa
+Terminator
+Batman
+El Guasón
+Superman
+La Mujer Maravilla
+Spider-Man
+Iron Man
+Hulk
+Thor
+Thanos
+Pantera Negra
+Deadpool
+Wolverine
+Shrek
+Burro
+El Gato con Botas
+Woody
+Buzz Lightyear
+Nemo
+Dory
+Simba
+Elsa
+Olaf
+Moana
+Mirabel
+La Sirenita
+Aladdín
+El Genio
+Cruella de Vil
+Maléfica
+Blancanieves
+Cenicienta
+Pinocho
+Mary Poppins
+Willy Wonka
+El Grinch
+E.T.
+King Kong
+Godzilla
+Drácula
+Frankenstein
+Chucky
+Freddy Krueger
+El Padrino
+James Bond
+Neo
+Gollum
+Gandalf
+Katniss Everdeen
+Barbie
+Los Minions
+Kung Fu Panda
+Ron Weasley
+Albus Dumbledore
+Hagrid
+Severus Snape
+Draco Malfoy
+Dobby
+Luke Skywalker
+Princesa Leia
+Han Solo
+R2-D2
+C-3PO
+Obi-Wan Kenobi
+Kylo Ren
+Rey (Star Wars)
+BB-8
+Frodo
+Legolas
+Aragorn
+Capitán América
+Viuda Negra
+Ojo de Halcón
+Loki
+Doctor Strange
+Ant-Man
+Capitana Marvel
+Groot
+Rocket
+Star-Lord
+Bruja Escarlata
+Nick Fury
+Venom
+Duende Verde
+Doctor Octopus
+Magneto
+Tormenta (X-Men)
+Robin
+Gatúbela
+Aquaman
+Flash
+Linterna Verde
+Harley Quinn
+Lex Luthor
+El Pingüino
+Rapunzel
+Flynn Rider
+Madre Gothel
+Bella (La Bella y la Bestia)
+La Bestia
+Gastón
+Mulán
+Mushu
+Pocahontas
+Tarzán
+Hércules
+Hades
+Úrsula
+Sebastián (La Sirenita)
+Jafar
+Jasmín
+Abu
+Timón
+Pumba
+Scar
+Mufasa
+Rafiki
+Dumbo
+Bambi
+Peter Pan
+Campanita
+Capitán Garfio
+Alicia (Alicia en el país de las maravillas)
+El Sombrerero Loco
+La Reina de Corazones
+Winnie Pooh
+Tigger
+Stitch
+Lilo
+Anna (Frozen)
+Kristoff
+Maui
+Tiana
+Mérida (Valiente)
+Raya
+Bruno (Encanto)
+Aurora (La Bella Durmiente)
+El Hada Madrina
+Los Siete Enanitos
+Pepe Grillo
+Mowgli
+Baloo
+Shere Khan
+Quasimodo
+Kuzco
+Ralph (Ralph el Demoledor)
+Vanellope
+Baymax
+Judy Hopps
+Rayo McQueen
+Mate
+Sulley
+Mike Wazowski
+Boo (Monsters Inc.)
+Wall-E
+Eva (Wall-E)
+Remy (Ratatouille)
+Carl (Up)
+Russell (Up)
+Señor Increíble
+Elastigirl
+Edna Moda
+Frozono
+Jessie (Toy Story)
+Tiro al Blanco
+Señor Cara de Papa
+Rex (Toy Story)
+Forky
+Marlin
+Alegría (Intensamente)
+Tristeza (Intensamente)
+Furia (Intensamente)
+Desagrado (Intensamente)
+Temor (Intensamente)
+Ansiedad (Intensamente 2)
+Miguel (Coco)
+Héctor (Coco)
+Ernesto de la Cruz
+Luca
+Princesa Fiona
+Lord Farquaad
+Tigresa (Kung Fu Panda)
+Maestro Shifu
+Alex el León (Madagascar)
+Marty (Madagascar)
+Gloria (Madagascar)
+Melman
+Rey Julien
+Los Pingüinos de Madagascar
+Hipo (Cómo entrenar a tu dragón)
+Chimuelo
+Gru
+Agnes (Mi villano favorito)
+Manny (La Era de Hielo)
+Sid (La Era de Hielo)
+Diego (La Era de Hielo)
+Scrat
+Megamente
+Mario (Super Mario Bros.)
+Luigi
+Princesa Peach
+Bowser
+Sonic
+Pikachu (Detective Pikachu)
+Dorothy (El Mago de Oz)
+El Hombre de Hojalata
+El Espantapájaros (El Mago de Oz)
+El León Cobarde
+Marty McFly
+Doc Brown
+Rambo
+Robocop
+Kevin (Mi pobre angelito)
+El Zorro
+Robin Hood
+Sherlock Holmes
+Gasparín
+Jack Skellington
+Edward Manos de Tijera
+Beetlejuice
+Coraline
+Matilda
+Stuart Little
+Paddington
+Scooby-Doo
+Garfield
+Alvin (Alvin y las ardillas)
+La Momia
+El Hombre Lobo
+El Hombre Invisible

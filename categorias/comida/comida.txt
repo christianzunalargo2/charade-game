@@ -1,0 +1,181 @@
+# 🍔 Comida
+Pizza
+Hamburguesa
+Tacos
+Sushi
+Espagueti
+Lasaña
+Papas fritas
+Hot dog
+Pollo frito
+Huevo frito
+Sopa de fideos
+Ensalada
+Arroz con leche
+Helado
+Pastel de chocolate
+Dona
+Galletas
+Pan
+Queso
+Sandía
+Banano
+Piña
+Mango
+Aguacate
+Uvas
+Limón
+Coco
+Cebolla
+Zanahoria
+Palomitas de maíz
+Panqueques
+Waffles
+Sánduche
+Paella
+Burrito
+Nachos
+Camarones
+Langosta
+Chocolate caliente
+Algodón de azúcar
+Chicle
+Gelatina
+Manzana
+Pera
+Frutilla
+Mora
+Durazno
+Kiwi
+Cereza
+Papaya
+Maracuyá
+Guayaba
+Naranja
+Mandarina
+Granada
+Melón
+Tomate de árbol
+Guanábana
+Pitahaya
+Babaco
+Taxo
+Uvilla
+Ciruela
+Arándanos
+Frambuesa
+Toronja
+Chirimoya
+Orito
+Tomate
+Lechuga
+Brócoli
+Coliflor
+Pepino
+Pimiento
+Ajo
+Papa
+Camote
+Yuca
+Remolacha
+Rábano
+Espinaca
+Apio
+Berenjena
+Zapallo
+Vainitas
+Arvejas
+Champiñones
+Culantro
+Fréjol
+Lentejas
+Garbanzos
+Aceitunas
+Espárragos
+Alcachofa
+Ramen
+Quesadilla
+Enchiladas
+Guacamole
+Falafel
+Kebab
+Croissant
+Fondue
+Rollitos de primavera
+Pollo a la brasa
+Alitas BBQ
+Nuggets de pollo
+Costillas BBQ
+Bistec
+Salchicha
+Tocino
+Jamón
+Chorizo
+Huevos revueltos
+Omelette
+Huevo duro
+Macarrones con queso
+Ravioles
+Canelones
+Ñoquis
+Risotto
+Tortilla española
+Croquetas
+Albóndigas
+Atún
+Salmón
+Pulpo
+Calamares
+Mejillones
+Sopa de verduras
+Puré de papas
+Arroz blanco
+Pan de ajo
+Pan tostado
+Cereal
+Avena
+Yogur
+Mantequilla
+Mermelada
+Miel
+Mantequilla de maní
+Mayonesa
+Salsa de tomate
+Mostaza
+Sal
+Azúcar
+Pimienta
+Cheesecake
+Brownie
+Cupcake
+Flan
+Torta tres leches
+Tiramisú
+Pie de manzana
+Pie de limón
+Churros
+Alfajores
+Crepes
+Torta de cumpleaños
+Barra de chocolate
+Huevo de Pascua
+Bombones
+Caramelos
+Chupete
+Masmelos
+Gomitas
+Pudín
+Maní
+Almendras
+Nueces
+Pistachos
+Agua
+Leche
+Jugo de naranja
+Limonada
+Batido
+Café
+Té
+Cola
+Agua de coco
+Agua aromática

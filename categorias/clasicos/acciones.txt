@@ -1,3 +1,4 @@
+# 🏃 Acciones
 Cepillarse
 Peinarse
 Bañarse
@@ -28,3 +29,132 @@ Dibujar
 Bailar
 Cantar
 Aplaudir
+Despertarse con alarma
+Estirarse
+Lavarse la cara
+Ponerse los zapatos
+Amarrarse los cordones
+Ponerse lentes de contacto
+Secarse con toalla
+Secarse el pelo
+Hacer pis con urgencia
+Desayunar
+Tomar café caliente
+Comer sopa
+Comer con palillos
+Pelar un plátano
+Pelar una naranja
+Chupar un limón
+Comer un helado
+Tomar con sorbete
+Masticar chicle
+Hacer una bomba de chicle
+Batir huevos
+Amasar pan
+Voltear una tortilla
+Rallar queso
+Abrir un frasco duro
+Pelar papas
+Lavar ropa a mano
+Tender ropa
+Doblar ropa
+Sacudir el polvo
+Limpiar ventanas
+Sacar la basura
+Regar las plantas
+Cortar el césped
+Pintar una pared
+Martillar un clavo
+Cambiar un foco
+Destapar el baño
+Nadar
+Bucear
+Patear un penal
+Atajar un penal
+Cabecear
+Jugar básquet
+Jugar tenis
+Jugar ping pong
+Jugar vóley
+Jugar bolos
+Andar en bicicleta
+Patinar
+Saltar la cuerda
+Hacer flexiones
+Hacer abdominales
+Levantar pesas
+Hacer yoga
+Boxear
+Pescar
+Remar
+Surfear
+Esquiar
+Escalar
+Montar a caballo
+Lanzar una pelota
+Jugar a las escondidas
+Jugar rayuela
+Hacer la ola
+Saludar
+Despedirse
+Dar la mano
+Abrazar
+Dar un beso volado
+Guiñar el ojo
+Chocar los cinco
+Hacer una reverencia
+Pedir silencio
+Llamar por teléfono
+Tomarse una selfie
+Mandar un audio
+Tomar una foto
+Ver una película de terror
+Cambiar de canal
+Jugar videojuegos
+Tocar la guitarra
+Tocar el piano
+Tocar la batería
+Dirigir una orquesta
+Pintar un cuadro
+Hacer malabares
+Hacer magia
+Inflar un globo
+Reventar un globo
+Soplar las velas
+Abrir un regalo
+Envolver un regalo
+Romper la piñata
+Matar un mosquito
+Pisar un chicle
+Pisar una caca
+Resbalarse con una cáscara
+Quemarse la lengua
+Golpearse el dedo chiquito
+Pararse en un Lego
+Perseguir una mosca
+Espantar una abeja
+Rascarse la espalda
+Sonarse la nariz
+Cargar algo pesado
+Empujar un carro dañado
+Esperar el bus
+Subir escaleras
+Caminar en la cuerda floja
+Caminar sobre hielo
+Pasear al perro
+Bañar al perro
+Ordeñar una vaca
+Cambiar un pañal
+Arrullar un bebé
+Dar de comer a un bebé
+Hacer fila
+Perder las llaves
+Buscar señal de celular
+Enhebrar una aguja
+Hacer burbujas
+Volar una cometa
+Hacer un muñeco de nieve
+Lanzar una bola de nieve
+Armar una carpa
+Prender una fogata
+Asar carne

@@ -1,3 +1,4 @@
+# 😃 Emociones
 Feliz
 Triste
 Enojado
@@ -22,3 +23,64 @@ Acalorado
 Mareado
 Desesperado
 Sospechoso
+Con cosquillas
+Sonrojado
+Gruñón
+Furioso
+Aterrorizado
+Tímido
+Eufórico
+Tranquilo
+Relajado
+Agradecido
+Esperanzado
+Ilusionado
+Lleno
+Sediento
+Dormido
+Enfermo
+Resfriado
+Adolorido
+Con dolor de barriga
+Con dolor de cabeza
+Con dolor de muela
+Con picazón
+Con náuseas
+Con hipo
+Hiperactivo
+Distraído
+Pensativo
+Concentrado
+Curioso
+Asqueado
+Indignado
+Ofendido
+Frustrado
+Estresado
+Angustiado
+Ansioso
+Desconfiado
+Solitario
+Nostálgico
+Deprimido
+Llorón
+Dramático
+Presumido
+Valiente
+Tierno
+Cariñoso
+Juguetón
+Travieso
+Mimado
+Caprichoso
+Terco
+Chismoso
+Despistado
+Hipnotizado
+Perdido
+Atrapado
+Aliviado
+Maravillado
+Harto
+Inseguro
+Con escalofríos

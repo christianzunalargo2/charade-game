@@ -1,0 +1,197 @@
+# 🐶 Animales
+Perro
+Gato
+Conejo
+Hámster
+Cuy
+Ratón
+Pez
+Loro
+Periquito
+Tortuga
+Caballo
+Burro
+Vaca
+Toro
+Chancho
+Oveja
+Cabra
+Gallina
+Gallo
+Pollito
+Pato
+Ganso
+Pavo
+Paloma
+Llama
+Alpaca
+Vicuña
+Elefante
+Jirafa
+León
+Tigre
+Cebra
+Rinoceronte
+Hipopótamo
+Guepardo
+Hiena
+Leopardo
+Ñu
+Búfalo
+Suricata
+Jabalí
+Camello
+Avestruz
+Canguro
+Koala
+Ornitorrinco
+Mono
+Gorila
+Chimpancé
+Orangután
+Jaguar
+Puma
+Perezoso
+Tapir
+Oso hormiguero
+Armadillo
+Capibara
+Tucán
+Guacamayo
+Anaconda
+Boa
+Piraña
+Oso
+Oso polar
+Oso de anteojos
+Panda
+Lobo
+Zorro
+Ardilla
+Venado
+Alce
+Mapache
+Zorrillo
+Castor
+Erizo
+Puercoespín
+Topo
+Murciélago
+Nutria
+Comadreja
+Lagartija
+Águila
+Búho
+Colibrí
+Cóndor
+Pavo real
+Flamenco
+Pingüino
+Cisne
+Cigüeña
+Pelícano
+Gaviota
+Cuervo
+Pájaro carpintero
+Golondrina
+Canario
+Gallinazo
+Halcón
+Piquero de patas azules
+Fragata
+Ballena
+Delfín
+Tiburón
+Tiburón martillo
+Orca
+Pulpo
+Calamar
+Medusa
+Cangrejo
+Langosta
+Camarón
+Caballito de mar
+Estrella de mar
+Erizo de mar
+Foca
+Lobo marino
+Morsa
+Manatí
+Mantarraya
+Pez payaso
+Pez globo
+Pez espada
+Anguila
+Almeja
+Ostra
+Tortuga de Galápagos
+Iguana
+Iguana marina
+Cocodrilo
+Caimán
+Serpiente
+Cobra
+Camaleón
+Dragón de Komodo
+Rana
+Renacuajo
+Salamandra
+Ajolote
+Hormiga
+Abeja
+Avispa
+Mariposa
+Polilla
+Mosquito
+Mosca
+Cucaracha
+Saltamontes
+Grillo
+Mariquita
+Luciérnaga
+Escarabajo
+Libélula
+Mantis religiosa
+Ciempiés
+Araña
+Tarántula
+Escorpión
+Caracol
+Babosa
+Gusano
+Garrapata
+Pulga
+Piojo
+Oruga
+Tití
+Coatí
+Lince
+Pantera negra
+Hurón
+Chinchilla
+Gorrión
+Garza
+Emú
+Narval
+Pez león
+Cangrejo ermitaño
+Cebú
+Yak
+Bisonte
+Chacal
+Lémur
+Gacela
+Antílope
+Ocelote
+Rata
+Cacatúa
+Zarigüeya
+Marmota
+Sardina
+Atún
+Trucha
+Salmón
+Codorniz
+Faisán
+Gallito de la peña
+Abejorro

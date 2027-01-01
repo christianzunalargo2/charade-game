@@ -37,7 +37,7 @@ Después de cualquier cambio:
 ```
 
 Crea `charadas.apk` en esta carpeta. Instálalo encima del anterior.
+Requiere JDK 17 y el SDK de Android (plataforma 34).
 
 También puedes descargar el APK más reciente desde
 [Releases](https://github.com/christianzunalargo2/charade-game/releases/latest).
-Requiere JDK 17 y el SDK de Android (plataforma 34).
